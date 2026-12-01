@@ -3,7 +3,8 @@
 Returns the code chunk for `ind`, expanded with a shared context across
 all currently-registered steps. Use this inside a reactive consumer
 (e.g., `renderPrint()`, `observeEvent()`) to display or copy a step's
-code. The chunk is rebuilt whenever any dependency changes.
+code. The consumer is only invalidated when this step's chunk changes,
+not whenever another step's code is rebuilt.
 
 ## Usage
 
