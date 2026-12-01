@@ -316,16 +316,22 @@ get_chunk <- function(ind) {
 
 # Format a code object with shinymeta::formatCode(), caching the result by the
 # code's deparsed text so styler (slow and allocation-heavy) runs only once per
-# distinct chunk
-#' @importFrom shinymeta formatCode
+# distinct chunk. The key comes from shinymeta's own deparser, the exact input
+# formatCode() styles, which it then reuses instead of deparsing again
+#' @importFrom shinymeta formatCode deparseCode
 #' @keywords internal
 #' @noRd
 format_chunk <- function(code) {
   shinypal_env <- check_setup()
-  key <- paste(deparse(code, width.cutoff = 500L), collapse = "\n")
+  # same width as formatCode()'s default
+  deparsed <- deparseCode(code, width = 500L)
+  key <- paste(deparsed, collapse = "\n")
+  # empty code (e.g. no libraries yet) gives an empty key, which an environment
+  # can't store, so format it directly
+  if (!nzchar(key)) return(formatCode(deparsed))
   formatted <- shinypal_env$fmt_cache[[key]]
   if (is.null(formatted)) {
-    formatted <- formatCode(code)
+    formatted <- formatCode(deparsed)
     shinypal_env$fmt_cache[[key]] <- formatted
   }
   formatted
