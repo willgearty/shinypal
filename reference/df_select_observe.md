@@ -3,7 +3,8 @@
 Installs an observer that keeps the step's dataset dropdown
 (`dataset_<ind>`) populated with the available upstream datasets,
 preserving the current selection where possible and otherwise defaulting
-to the most recent one.
+to the most recent one. Updates that wouldn't change the choices or
+selection are not sent.
 
 ## Usage
 

@@ -3,7 +3,8 @@
 Installs an observer that keeps a
 [`shiny::varSelectInput()`](https://rdrr.io/pkg/shiny/man/varSelectInput.html)
 of column names in sync with the dataset currently chosen in the step's
-`dataset_<ind>` dropdown. Pair with
+`dataset_<ind>` dropdown. Updates that wouldn't change the column names
+or selection are not sent. Pair with
 [`select_dataset_input()`](http://williamgearty.com/shinypal/reference/select_dataset_input.md)
 and
 [`select_column_input()`](http://williamgearty.com/shinypal/reference/select_column_input.md).

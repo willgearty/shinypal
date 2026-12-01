@@ -61,7 +61,12 @@ Called for its side effects and returns `NULL` invisibly. The step is
 registered with shinypal's reactive state (its panel is inserted into
 the workflow accordion, its block appended to the report, its quoted
 code added to the code chain, and its packages recorded), and a
-remove-button observer is installed for it.
+remove-button observer is installed for it. Removing the step destroys
+the observers and outputs that shinypal's helpers created for it (such
+as
+[`df_select_observe()`](http://williamgearty.com/shinypal/reference/df_select_observe.md)
+and the step's code output); observers or outputs a module creates on
+its own are not tracked.
 
 ## See also
 
